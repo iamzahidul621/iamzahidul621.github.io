@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="MD Zahidul Islam — professional portfolio in data analytics, business intelligence and quality assurance." name="description"/>
+<title>
+   MD Zahidul Islam | Professional Portfolio
+  </title>
+<link href="styles.css" rel="stylesheet"/>
+<style>
+   /* Homepage-only photograph and spacing */
+.sidebar .portrait { position: relative; flex-shrink: 0; background: #f0f3f7; padding: 0; overflow: hidden; aspect-ratio: 1 / 1; }
+.sidebar .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; border-radius: inherit; }
+.sidebar .portrait::before, .sidebar .portrait::after { display: none; }
+.main { display: flex; flex-direction: column; }
+.intro { padding-bottom: 48px; }
+.footer { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--line); }
+  
+/* Compact career milestones */
+.milestones { max-width: 850px; margin-bottom: 36px; }
+.milestone-list { list-style: none; margin: 0; padding: 0; }
+.milestone-list li { position: relative; display: grid; grid-template-columns: 125px minmax(0,1fr); gap: 12px; padding: 13px 0 13px 19px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.milestone-list li::before { content: ''; position: absolute; top: 21px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.milestone-list strong { color: var(--ink); }
+@media(max-width: 520px) { .milestone-list li { grid-template-columns: 1fr; gap: 3px; } }
+
+/* Contact buttons: restrained motion and keyboard accessibility */
+.sidebar .social { gap: 9px; flex-wrap: wrap; }
+.sidebar .social a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; min-height: 40px; border: 1px solid #ccd8ea; border-radius: 7px; background: #fff; color: #315eaa; font-size: 13px; font-weight: 650; }
+.sidebar .social a:first-child { background: #315eaa; border-color: #315eaa; color: #fff; }
+.social a svg { width: 16px; height: 16px; flex-shrink: 0; }
+.sidebar .social a, .btn { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+@media (hover: hover) { .sidebar .social a:hover, .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(32,43,59,.12); } .sidebar .social a:first-child:hover { background: #244b91; border-color: #244b91; } .sidebar .social a:last-child:hover { background: #edf3fc; border-color: #315eaa; } }
+.sidebar .social a:active, .btn:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .sidebar .social a, .btn { transition: none; } .sidebar .social a:hover, .btn:hover { transform: none; } }
+
+/* Homepage introduction and compact skill cards */
+.intro { max-width: 950px; padding-bottom: 36px; }
+.intro .intro-copy { max-width: 900px; }
+.intro .intro-copy .lead { max-width: none; margin: 0 0 16px; text-align: left; hyphens: none; }
+.intro .actions { margin-top: 24px; }
+.home-skills { max-width: 950px; margin-bottom: 38px; }
+.home-skills .section-head { margin-bottom: 16px; }
+.home-skill-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; }
+.home-skill-card { min-width: 0; min-height: 132px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 15px 8px; text-align: center; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.home-skill-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; background: transparent; color: var(--accent); font-size: 15px; font-weight: 750; }
+.home-skill-icon img { width: 48px; height: 48px; object-fit: contain; display: block; }
+.home-skill-icon img:not([hidden]) + span { display: none; }
+.home-skill-icon img[hidden] { display: none; }
+.home-skill-card h3 { font-size: 13px; line-height: 1.35; margin: 0; color: var(--ink); }
+@media (hover:hover) { .home-skill-card:hover { transform: translateY(-3px); border-color: #b6c7e2; box-shadow: 0 6px 18px rgba(32,43,59,.08); } }
+@media(max-width:1100px) { .home-skill-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:480px) { .home-skill-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce) { .home-skill-card { transition: none; } .home-skill-card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">
+   Skip to content
+  </a>
+<header class="site-header">
+<div class="header-inner">
+<a aria-label="Portfolio home" class="header-brand" href="index.html">
+<div class="mark">
+<span>
+       ZI
+      </span>
+      Professional portfolio
+     </div>
+</a>
+<nav aria-label="Main navigation" class="nav" id="navLinks">
+<a aria-current="page" href="index.html">
+<span>
+       01
+      </span>
+      Overview
+     </a>
+<a href="about.html">
+<span>
+       02
+      </span>
+      About
+     </a>
+<a href="projects.html">
+<span>
+       03
+      </span>
+      Projects
+     </a>
+<a href="experience.html">
+<span>
+       04
+      </span>
+      Experience
+     </a>
+<a href="skills.html">
+<span>
+       05
+      </span>
+      Skills
+     </a>
+<a href="contact.html">
+<span>
+       06
+      </span>
+      Contact
+     </a>
+</nav>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<div class="portrait">
+<img alt="MD Zahidul Islam" src="images/profile.jpg"/>
+</div>
+<h2 class="identity">
+     MD Zahidul Islam
+    </h2>
+<p class="subtitle">
+     Data Analyst · QA Engineer · BI
+    </p>
+<p class="location">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24">
+<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z">
+</path>
+<circle cx="12" cy="10" r="2.5">
+</circle>
+</svg>
+     Cleveland, Ohio
+    </p>
+<div class="social">
+<a href="mailto:iamzahidul621@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+<a href="https://www.linkedin.com/in/md-zahidul-islam~/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 8.5h3V20H5zM6.5 3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 8.5h3v1.6c.7-1.1 1.8-1.9 3.4-1.9 3.1 0 3.6 2 3.6 4.8v7h-3v-6.2c0-1.5-.3-2.5-1.7-2.5-1.6 0-2.3 1.1-2.3 2.6V20h-3z"/></svg>LinkedIn</a>
+</div>
+<div class="side-foot">
+     Open to relocation · Hybrid · Remote
+    </div>
+</aside>
+<main class="main" id="main">
+<div class="topline">
+<span>
+      Overview / Professional profile
+     </span>
+<a href="contact.html">
+      Get in touch ↗
+     </a>
+</div>
+<section class="intro">
+<p class="overline">
+      Analytics / Intelligence / Quality
+     </p>
+<h1>
+      Making data meaningful.
+      <br/>
+<em>
+       Making software reliable.
+      </em>
+</h1>
+<div class="intro-copy">
+<p class="lead">I am a data analytics and quality assurance professional with a background in Management Information Systems and Computer Science. My professional experience spans data analysis, business intelligence, and software testing, with a focus on transforming structured data into meaningful business insights. I work with SQL, Python, advanced Microsoft Excel, and Power BI to prepare and validate datasets, identify trends, and develop reports and dashboards that support informed decision&#8209;making.</p>
+<p class="lead">My software quality assurance experience includes designing test cases, conducting functional and regression testing, documenting defects in Jira, and applying Selenium-based automation techniques. By combining analytical thinking with a structured approach to software testing, I aim to improve data accuracy, strengthen application reliability, and contribute to practical technology solutions that meet business and user needs.</p>
+</div>
+<div class="actions">
+<a class="btn" href="projects.html">
+       Explore projects
+       <span aria-hidden="true">
+        ↗
+       </span>
+</a>
+<a class="btn alt" href="experience.html">
+       View experience
+       <span aria-hidden="true">
+        →
+       </span>
+</a>
+</div>
+</section>
+<section class="section home-skills" aria-labelledby="home-skills-title">
+<div class="section-head"><h2 id="home-skills-title">Skills</h2><a href="skills.html">All technical skills →</a></div>
+<div class="home-skill-grid">
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/mysql.svg" alt="" onerror="this.hidden=true"/><span>SQL</span></div><h3>MySQL / SQL</h3></article>
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/python.svg" alt="" onerror="this.hidden=true"/><span>PY</span></div><h3>Python</h3></article>
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/power_bi.svg" alt="" onerror="this.hidden=true"/><span>BI</span></div><h3>Power BI</h3></article>
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/microsoft_excel.svg" alt="" onerror="this.hidden=true"/><span>XL</span></div><h3>Microsoft Excel</h3></article>
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/selenium.svg" alt="" onerror="this.hidden=true"/><span>SE</span></div><h3>Selenium</h3></article>
+<article class="home-skill-card"><div class="home-skill-icon" aria-hidden="true"><img src="icons/Jira.svg" alt="" onerror="this.hidden=true"/><span>J</span></div><h3>Jira</h3></article>
+</div></section>
+<section aria-labelledby="milestones-title" class="section milestones"><div class="section-head"><h2 id="milestones-title">Career milestones</h2></div><ul class="milestone-list"><li><strong>2026</strong><span>MBA in Management Information Systems — International American University.</span></li><li><strong>Jan–May 2025</strong><span>Junior QA Engineer at Transfotech Global Corp, New York.</span></li><li><strong>2018</strong><span>Bachelor of Computer Sciences (Network and Cyber Security) — Lincoln University College.</span></li></ul></section><footer class="footer">
+     ©
+     <span id="year">
+      2026
+     </span>
+     MD Zahidul Islam
+    </footer>
+</main>
+</div>
+<script src="site.js">
+</script>
+</body>
+</html>
