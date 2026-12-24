@@ -10,25 +10,79 @@
     /* Interior pages: centered content without profile sidebar */
     .layout.no-sidebar { display: block; max-width: 1280px; width: 100%; }
     .no-sidebar .main { width: 100%; min-height: calc(100vh - 76px); }
-    .featured-project { margin-bottom: 36px; }
-    .featured-project .project-preview {
-      display: block; width: 100%; height: auto; border-radius: 8px;
-      border: 1px solid #dce3ea; margin: 20px 0;
+    /* Compact, responsive project gallery */
+    .project-gallery, .planned-gallery {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; align-items: start;
     }
-    .featured-project .project-link {
+    .project-gallery .project-card, .planned-gallery .card {
+      min-width: 0; padding: 16px; box-sizing: border-box;
+    }
+    .project-gallery .project-card { display: flex; flex-direction: column; gap: 10px; }
+    .project-card h2 { font-size: 17px; line-height: 1.4; margin: 0; }
+    .project-card p { font-size: 13px; line-height: 1.55; margin: 0; }
+    .project-card .tag { align-self: flex-start; margin: 0; }
+    .project-thumbnail {
+      display: block; position: relative; width: 100%; padding: 0;
+      overflow: hidden; border: 1px solid #dce3ea; border-radius: 6px;
+      background: #101c2d; aspect-ratio: 16 / 9; cursor: zoom-in;
+    }
+    .project-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .project-thumbnail .enlarge-hint {
+      position: absolute; bottom: 7px; right: 7px; background: #18283d;
+      color: white; padding: 5px 7px; border-radius: 4px; font-size: 11px;
+    }
+    .project-card .technology-list { display: flex; gap: 5px; flex-wrap: wrap; }
+    .technology-list span {
+      font-size: 11px; color: #315c91; background: #eef3f9;
+      border-radius: 4px; padding: 4px 7px; font-weight: 600;
+    }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-gallery .project-link, .project-gallery .preview-link {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 18px; background: #1f456e; color: #fff;
-      border-radius: 5px; font-weight: 600; text-decoration: none;
-      margin-top: 5px;
+      padding: 7px 10px; border: 1px solid #1f456e; border-radius: 5px;
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      text-decoration: none; cursor: pointer; line-height: 1.4;
     }
-    .featured-project .project-link:hover { background: #163653; }
-    .featured-project .project-link:focus-visible {
+    .project-gallery .project-link { background: #1f456e; color: white; }
+    .project-gallery .preview-link { background: white; color: #1f456e; }
+    .project-gallery .project-link:hover { background: #163653; }
+    .project-gallery .preview-link:hover { background: #eef3f9; }
+    .project-thumbnail:focus-visible, .project-link:focus-visible,
+    .preview-link:focus-visible, .lightbox-close:focus-visible {
       outline: 3px solid #3788d8; outline-offset: 3px;
     }
-    .planned-projects { margin-top: 32px; }
+    .planned-projects { margin-top: 36px; }
     .planned-projects > h2 { margin-bottom: 8px; }
-    .planned-projects > p { margin-bottom: 20px; }
-    @media(max-width: 760px) {
+    .planned-projects > p { margin-bottom: 16px; }
+    .planned-gallery .card h3 { font-size: 15px; margin-top: 0; }
+    .planned-gallery .card p { font-size: 13px; }
+    /* Native modal: close with Escape, the close control, or the backdrop. */
+    .project-lightbox {
+      box-sizing: border-box; padding: 0; border: 0; border-radius: 10px;
+      width: min(1100px, 94vw); max-width: 94vw; max-height: 92vh;
+      margin: auto; color: #fff; background: #101c2d; overflow: auto;
+    }
+    .project-lightbox::backdrop { background: rgba(9, 17, 29, .84); }
+    .lightbox-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 14px;
+    }
+    .lightbox-toolbar h2 { font-size: 15px; color: white; margin: 0; }
+    .lightbox-close {
+      flex: none; width: 34px; height: 34px; border: 1px solid #8495ab;
+      border-radius: 5px; background: transparent; color: white;
+      font-size: 24px; line-height: 1; cursor: pointer;
+    }
+    .lightbox-image {
+      display: block; box-sizing: border-box; width: 100%; height: auto;
+      max-height: calc(92vh - 60px); object-fit: contain; padding: 0 8px 8px;
+    }
+    @media(max-width: 1050px) {
+      .project-gallery, .planned-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media(max-width: 650px) {
+      .project-gallery, .planned-gallery { grid-template-columns: minmax(0, 1fr); }
       .no-sidebar .main { min-height: 0; }
     }
   </style>
@@ -56,27 +110,75 @@
         <h1>Portfolio projects</h1>
         <p>Data analytics, business intelligence and software quality assurance demonstrations.</p>
       </section>
-      <article class="card featured-project">
-        <h2>HR Employee Attrition &amp; Workforce Analytics</h2>
-        <span class="tag">Portfolio demonstration</span>
-        <p>Explore employee retention, departmental attrition, age groups and overtime patterns using a synthetic dataset of 1,500 employees. The static dashboard summarizes a 16% attrition rate and an 84% retention rate.</p>
-        <img class="project-preview" src="images/hr_attrition_dashboard.png" alt="Static HR dashboard showing 1,500 synthetic employee records, 240 employees who left, 16 percent attrition, 84 percent retention, and breakdowns by department, age group and overtime." width="2560" height="1440"/>
-        <p class="tools">Python · Pandas · Matplotlib · Data Analytics</p>
-        <p>The repository includes the synthetic dataset, a Python summary analysis script and the static dashboard. The figures do not represent an actual employer.</p>
-        <a class="project-link" href="https://github.com/iamzahidul621/hr-employee-attrition-analytics" target="_blank" rel="noopener noreferrer">View GitHub Project ↗</a>
-      </article>
+      <section class="project-gallery" aria-label="Published portfolio demonstrations">
+        <article class="card project-card">
+          <button class="project-thumbnail" type="button"
+            data-preview-src="images/hr_attrition_dashboard.png"
+            data-preview-title="HR Employee Attrition &amp; Workforce Analytics"
+            aria-label="Enlarge HR workforce analytics dashboard">
+            <img src="images/hr_attrition_dashboard.png" alt="HR analytics dashboard: 1,500 synthetic employee records, 16% attrition and 84% retention." width="2560" height="1440"/>
+            <span class="enlarge-hint" aria-hidden="true">⤢ Enlarge</span>
+          </button>
+          <h2>HR Employee Attrition &amp; Workforce Analytics</h2>
+          <span class="tag">Portfolio demonstration</span>
+          <p>Analyze retention, departmental turnover and overtime patterns using 1,500 synthetic employee records.</p>
+          <div class="technology-list" aria-label="Technologies">
+            <span>Python</span><span>Pandas</span><span>Matplotlib</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/iamzahidul621/hr-employee-attrition-analytics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <button class="preview-link" type="button" data-preview-src="images/hr_attrition_dashboard.png"
+              data-preview-title="HR Employee Attrition &amp; Workforce Analytics">Preview</button>
+          </div>
+        </article>
+      </section>
       <section class="planned-projects" aria-labelledby="planned-heading">
         <h2 id="planned-heading">Planned Projects</h2>
         <p>Project ideas for future development, not completed work.</p>
-        <div class="grid">
-          <article class="card"><h2>SQL data quality analysis</h2><span class="tag">Project template</span><p>Build a workflow for querying, cleaning and validating a structured dataset.</p><p class="tools">SQL · Python</p></article>
-          <article class="card"><h2>Software regression testing</h2><span class="tag">Project template</span><p>Design test cases, record expected and actual outcomes, and document defects.</p><p class="tools">Manual QA · Jira</p></article>
-          <article class="card"><h2>Web test automation</h2><span class="tag">Project template</span><p>Develop repeatable browser tests for a sample web application.</p><p class="tools">Selenium · Python</p></article>
+        <div class="planned-gallery">
+          <article class="card"><h3>SQL data quality analysis</h3><p>Query, clean and validate a structured dataset.</p><p class="tools">SQL · Python</p></article>
+          <article class="card"><h3>Software regression testing</h3><p>Design test cases and document defects.</p><p class="tools">Manual QA · Jira</p></article>
+          <article class="card"><h3>Web test automation</h3><p>Develop repeatable browser tests.</p><p class="tools">Selenium · Python</p></article>
         </div>
       </section>
       <footer class="footer">© <span id="year">2026</span> MD Zahidul Islam</footer>
     </main>
   </div>
+  <dialog class="project-lightbox" id="projectLightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox-toolbar">
+      <h2 id="lightboxTitle">Dashboard preview</h2>
+      <button class="lightbox-close" type="button" aria-label="Close preview" autofocus>×</button>
+    </div>
+    <img class="lightbox-image" id="lightboxImage" alt="Enlarged dashboard"/>
+  </dialog>
   <script src="site.js"></script>
+  <script>
+    (() => {
+      const dialog = document.getElementById('projectLightbox');
+      const image = document.getElementById('lightboxImage');
+      const title = document.getElementById('lightboxTitle');
+      let opener = null;
+      document.querySelectorAll('[data-preview-src]').forEach(button => {
+        button.addEventListener('click', () => {
+          opener = button;
+          title.textContent = button.dataset.previewTitle;
+          image.src = button.dataset.previewSrc;
+          image.alt = button.dataset.previewTitle + ' dashboard';
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else window.open(image.src, '_blank', 'noopener,noreferrer');
+        });
+      });
+      dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        if (opener) opener.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
