@@ -18,6 +18,7 @@
     .project-gallery .project-card, .planned-gallery .card {
       min-width: 0; padding: 16px; box-sizing: border-box;
     }
+    .project-gallery { align-items: stretch; }
     .project-gallery .project-card { display: flex; flex-direction: column; gap: 10px; }
     .project-card h2 { font-size: 17px; line-height: 1.4; margin: 0; }
     .project-card p { font-size: 13px; line-height: 1.55; margin: 0; }
@@ -37,7 +38,7 @@
       font-size: 11px; color: #315c91; background: #eef3f9;
       border-radius: 4px; padding: 4px 7px; font-weight: 600;
     }
-    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
     .project-gallery .project-link, .project-gallery .preview-link {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 7px 10px; border: 1px solid #1f456e; border-radius: 5px;
@@ -131,12 +132,31 @@
               data-preview-title="HR Employee Attrition &amp; Workforce Analytics">Preview</button>
           </div>
         </article>
+        <article class="card project-card">
+          <button class="project-thumbnail" type="button"
+            data-preview-src="images/sql_data_quality_dashboard.png"
+            data-preview-title="SQL Customer Data Quality Analysis"
+            aria-label="Enlarge SQL data quality dashboard">
+            <img src="images/sql_data_quality_dashboard.png" alt="SQL data quality dashboard: 1,000 synthetic customer records, 932 clean records and zero remaining invalid records under the defined rules." width="2560" height="1440"/>
+            <span class="enlarge-hint" aria-hidden="true">⤢ Enlarge</span>
+          </button>
+          <h2>SQL Customer Data Quality Analysis</h2>
+          <span class="tag">Portfolio demonstration</span>
+          <p>Detect duplicates, missing values and invalid records in 1,000 synthetic customer records; retain 932 validated records.</p>
+          <div class="technology-list" aria-label="Technologies">
+            <span>SQL</span><span>MySQL</span><span>MySQL Workbench</span>
+          </div>
+          <div class="project-actions">
+            <a class="project-link" href="https://github.com/iamzahidul621/sql-data-quality-analysis" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <button class="preview-link" type="button" data-preview-src="images/sql_data_quality_dashboard.png"
+              data-preview-title="SQL Customer Data Quality Analysis">Preview</button>
+          </div>
+        </article>
       </section>
       <section class="planned-projects" aria-labelledby="planned-heading">
         <h2 id="planned-heading">Planned Projects</h2>
         <p>Project ideas for future development, not completed work.</p>
         <div class="planned-gallery">
-          <article class="card"><h3>SQL data quality analysis</h3><p>Query, clean and validate a structured dataset.</p><p class="tools">SQL · Python</p></article>
           <article class="card"><h3>Software regression testing</h3><p>Design test cases and document defects.</p><p class="tools">Manual QA · Jira</p></article>
           <article class="card"><h3>Web test automation</h3><p>Develop repeatable browser tests.</p><p class="tools">Selenium · Python</p></article>
         </div>
